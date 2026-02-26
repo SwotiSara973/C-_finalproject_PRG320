@@ -1,66 +1,86 @@
-﻿@* This tells the page to expect a list of Movies from our Model *@
-@model IEnumerable<Movie_Collection_App.Models.Movie>
+﻿@model IEnumerable<Movie_Collection_App.Models.Movie>
+@using Microsoft.AspNetCore.Http
 
-@{
-    ViewData["Title"] = "Index";
-}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white">Movie Collection</h2>
 
-<h1>Index</h1>
+        @if (Context.Session.GetString("Role") == "Admin")
+        {
+            <a asp-action="Create" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Add Movie
+            </a>
+        }
+    </div>
 
-<p>
-    @* This link takes the user to the 'Create' page to add a new movie *@
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            @* These headers are the labels for each column in our table *@
-            <th>
-                @Html.DisplayNameFor(model => model.Title)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Genre)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ReleaseYear)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Director)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Rating)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @* This 'foreach' loop repeats for every single movie we have in our database *@
+    <div class="row">
         @foreach (var item in Model)
         {
-            <tr>
-                @* These lines display the actual information for each movie *@
-                <td>
-                    @Html.DisplayFor(modelItem => item.Title)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Genre)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ReleaseYear)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Director)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Rating)
-                </td>
-                <td>
-                    @* These buttons allow us to Edit, view Details, or Delete a movie using its unique ID *@
-                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-                </td>
-            </tr>
+            // URL handling for YouTube embed
+            string embedUrl = item.TrailerUrl ?? "";
+            if (embedUrl.Contains("watch?v="))
+            {
+                embedUrl = embedUrl.Replace("watch?v=", "embed/");
+            }
+
+            <div class="col-md-3 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <img src="@item.PosterUrl" class="card-img-top" style="height: 350px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/300x450';">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@item.Title</h5>
+
+                        @* ADDED: Rating, Director, and Year Display *@
+                        <div class="mb-2 small">
+                            <div class="text-warning"><i class="bi bi-star-fill"></i> @item.Rating/10</div>
+                            <div class="text-info"><strong>Director:</strong> @item.Director</div>
+                            <div class="text-muted"><strong>Released:</strong> @item.ReleaseYear</div>
+                            <div class="text-muted"><strong>Genre:</strong> @item.Genre</div>
+                        </div>
+
+                        @* ADDED: Watch Trailer Button *@
+                        <button class="btn btn-outline-warning btn-sm w-100 mt-2 mb-2" data-bs-toggle="modal" data-bs-target="#videoModal-@item.Id">
+                            <i class="bi bi-play-circle"></i> Watch Trailer
+                        </button>
+
+                        @if (Context.Session.GetString("Role") == "Admin")
+                        {
+                            <div class="mt-auto">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @* ADDED: Video Modal *@
+            <div class="modal fade" id="videoModal-@item.Id" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content bg-black border-secondary">
+                        <div class="modal-header border-0">
+                            <h5 class="modal-title text-white">@item.Title</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body p-0">
+                            <div class="ratio ratio-16x9">
+                                <iframe src="@embedUrl" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         }
-    </tbody>
-</table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Stops video audio when closing the modal
+        $('.modal').on('hidden.bs.modal', function () {
+            var $iframe = $(this).find('iframe');
+            var tempSrc = $iframe.attr('src');
+            $iframe.attr('src', "");
+            $iframe.attr('src', tempSrc);
+        });
+    </script>
+}

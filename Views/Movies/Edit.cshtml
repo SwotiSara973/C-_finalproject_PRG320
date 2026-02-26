@@ -1,71 +1,58 @@
-﻿@* This tells the page we are working with one single Movie to edit *@
-@model Movie_Collection_App.Models.Movie
+﻿@model Movie_Collection_App.Models.Movie
 
-@{
-    ViewData["Title"] = "Edit";
-}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 bg-dark text-white" style="max-width: 500px; margin: auto;">
+                <div class="card-header bg-primary text-center py-2">
+                    <h5 class="mb-0">Edit Movie: @Model.Title</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <input type="hidden" asp-for="Id" />
 
-<h1>Edit</h1>
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label fw-bold small"></label>
+                            <input asp-for="Title" class="form-control form-control-sm bg-secondary text-white border-0" />
+                        </div>
 
-<h4>Movie</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        @* This form sends the new information back to the Edit method in the Controller *@
-        <form asp-action="Edit">
-            @* This shows a summary of errors if the user types something wrong *@
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-info">Director Name</label>
+                            <input asp-for="Director" class="form-control form-control-sm bg-secondary text-white border-0" placeholder="e.g. Ram Babu Gurung" />
+                        </div>
 
-            @* This hidden input keeps the Movie's ID safe so the computer knows which movie to update *@
-            <input type="hidden" asp-for="Id" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-info">Poster URL</label>
+                            <input asp-for="PosterUrl" class="form-control form-control-sm bg-secondary text-white border-0" />
+                        </div>
 
-            @* Each 'form-group' below is a box for the user to type in new info *@
-            <div class="form-group">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title" class="text-danger"></span>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-info">Trailer URL</label>
+                            <input asp-for="TrailerUrl" class="form-control form-control-sm bg-secondary text-white border-0" />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4 mb-3">
+                                <label asp-for="Genre" class="form-label fw-bold small"></label>
+                                <input asp-for="Genre" class="form-control form-control-sm bg-secondary text-white border-0" />
+                            </div>
+                            <div class="col-4 mb-3">
+                                <label asp-for="ReleaseYear" class="form-label fw-bold small">Year</label>
+                                <input asp-for="ReleaseYear" class="form-control form-control-sm bg-secondary text-white border-0" />
+                            </div>
+                            <div class="col-4 mb-3">
+                                <label asp-for="Rating" class="form-label fw-bold small">Rating</label>
+                                <input asp-for="Rating" class="form-control form-control-sm bg-secondary text-white border-0" />
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-success">Save Changes</button>
+                            <a asp-action="Index" class="btn btn-outline-light btn-sm">Cancel</a>
+                        </div>
+                    </form>
+                </div>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Genre" class="control-label"></label>
-                <input asp-for="Genre" class="form-control" />
-                <span asp-validation-for="Genre" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="ReleaseYear" class="control-label"></label>
-                <input asp-for="ReleaseYear" class="form-control" />
-                <span asp-validation-for="ReleaseYear" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Director" class="control-label"></label>
-                <input asp-for="Director" class="form-control" />
-                <span asp-validation-for="Director" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Rating" class="control-label"></label>
-                <input asp-for="Rating" class="form-control" />
-                <span asp-validation-for="Rating" class="text-danger"></span>
-            </div>
-
-            @* This button saves all the changes we made *@
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
-
-<div>
-    @* This link takes us back to the main list if we change our mind *@
-    <a asp-action="Index">Back to List</a>
-</div>
-
-@section Scripts {
-    @* This part makes sure the form checks for mistakes (like empty boxes) instantly *@
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-}

@@ -1,51 +1,42 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Movie_Collection_App.Models; // Ensure this matches your namespace
+using Movie_Collection_App.Models;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace Movie_Collection_App.Controllers
 {
     [Route("api/[controller]")]
-    [ApiController] // This ensures the data is returned in JSON format
+    [ApiController]
     public class MovieApiController : ControllerBase
     {
-        // For now, we use a static list to simulate a database for testing
         private static List<Movie> _movies = new List<Movie>();
 
-        // 1. Get Movies: Retrieve all movies
-        // GET: /api/MovieApi
         [HttpGet]
         public IActionResult GetMovies()
         {
             return Ok(_movies);
         }
 
-        // 2. Get Movie by ID: Retrieve a specific movie
-        // GET: /api/MovieApi/{id}
         [HttpGet("{id}")]
-        public IActionResult GetMovieById(Guid id)
+        public IActionResult GetMovieById(int id) // Changed to int
         {
             var movie = _movies.FirstOrDefault(m => m.Id == id);
             if (movie == null) return NotFound("Movie not found.");
             return Ok(movie);
         }
 
-        // 3. Add Movie: Create a new movie
-        // POST: /api/MovieApi
         [HttpPost]
         public IActionResult AddMovie([FromBody] Movie movie)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState); // Validation check
+            if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            movie.Id = Guid.NewGuid(); // Give it a new ID
+            movie.Id = _movies.Count > 0 ? _movies.Max(m => m.Id) + 1 : 1;
             _movies.Add(movie);
             return Ok(new { message = "Movie added successfully!", movie });
         }
 
-        // 4. Update Movie: Edit an existing movie
-        // PUT: /api/MovieApi/{id}
         [HttpPut("{id}")]
-        public IActionResult UpdateMovie(Guid id, [FromBody] Movie updatedMovie)
+        public IActionResult UpdateMovie(int id, [FromBody] Movie updatedMovie) // Changed to int
         {
             var existingMovie = _movies.FirstOrDefault(m => m.Id == id);
             if (existingMovie == null) return NotFound();
@@ -58,10 +49,8 @@ namespace Movie_Collection_App.Controllers
             return Ok("Movie updated successfully.");
         }
 
-        // 5. Delete Movie: Remove a movie
-        // DELETE: /api/MovieApi/{id}
         [HttpDelete("{id}")]
-        public IActionResult DeleteMovie(Guid id)
+        public IActionResult DeleteMovie(int id) // Changed to int
         {
             var movie = _movies.FirstOrDefault(m => m.Id == id);
             if (movie == null) return NotFound();

@@ -2,33 +2,25 @@
 
 namespace Movie_Collection_App.Models
 {
-    // This is the Movie class. It's like a template for every movie in my app.
     public class Movie
     {
-        // This is a special ID number for the database to find each movie.
-        [Key]
-        public Guid Id { get; set; }
+        [Key] // Primary key for the Movie table
+        public int Id { get; set; }
 
-        // This stores the name of the movie. 
-        // [Required] ensures the API returns an error if the Title is missing.
         [Required(ErrorMessage = "Movie Title is required.")]
-        public string Title { get; set; } = string.Empty;
+        public string Title { get; set; } = string.Empty; // Movie name
 
-        // This stores the category, like Action or Comedy.
         [Required(ErrorMessage = "Genre is required.")]
-        public string Genre { get; set; } = string.Empty;
+        public string Genre { get; set; } = string.Empty; // Movie category (Action, Drama, etc.)
 
-        // This stores the year the movie came out.
-        // [Range] ensures the year is realistic for a movie.
-        [Range(1888, 2026, ErrorMessage = "Please enter a valid release year.")]
-        public int ReleaseYear { get; set; }
+        public int ReleaseYear { get; set; } // Year the movie was released
 
-        // This stores the name of the person who made the movie.
-        public string Director { get; set; } = string.Empty;
+        public string Director { get; set; } = string.Empty; // Director name
 
-        // This stores the score of the movie.
-        // [Range] limits the rating to a standard 1-10 scale.
-        [Range(1, 10, ErrorMessage = "Rating must be between 1 and 10.")]
-        public double Rating { get; set; }
+        public double Rating { get; set; } // Movie rating (e.g., 8.5)
+
+        public string? PosterUrl { get; set; } // Path or URL of movie poster image
+
+        public string? TrailerUrl { get; set; } // YouTube trailer link (embedded format)
     }
 }

@@ -1,68 +1,100 @@
-﻿@* This tells the page we are creating a new Movie object *@
-@model Movie_Collection_App.Models.Movie
+﻿@model Movie_Collection_App.Models.Movie
 
 @{
     ViewData["Title"] = "Create Movie";
 }
 
-<h1>Create</h1>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
 
-<h4>Movie</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        @* This form sends all the info we type to the 'Create' method in the Controller *@
-        <form asp-action="Create">
-            @* This checks if we missed any required boxes and shows an error message *@
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="card bg-dark text-white p-4 shadow border-secondary">
 
-            @* Each 'form-group' is a label and a box for us to type in movie details *@
-            <div class="form-group">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                @* This span shows a red error message if the Title is empty *@
-                <span asp-validation-for="Title" class="text-danger"></span>
+                <h2 class="mb-3">Add New Movie</h2>
+                <hr class="border-secondary" />
+
+                <form asp-action="Create">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <!-- Movie Title -->
+                    <div class="form-group mb-3">
+                        <label asp-for="Title" class="control-label"></label>
+                        <input asp-for="Title"
+                               class="form-control bg-dark text-white border-secondary"
+                               placeholder="Enter movie title" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <!-- Genre & Release Year -->
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Genre" class="control-label"></label>
+                            <input asp-for="Genre"
+                                   class="form-control bg-dark text-white border-secondary"
+                                   placeholder="Action, Horror, etc." />
+                            <span asp-validation-for="Genre" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="ReleaseYear" class="control-label"></label>
+                            <input asp-for="ReleaseYear"
+                                   class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Director -->
+                    <div class="form-group mb-3">
+                        <label asp-for="Director" class="control-label"></label>
+                        <input asp-for="Director"
+                               class="form-control bg-dark text-white border-secondary" />
+                        <span asp-validation-for="Director" class="text-danger"></span>
+                    </div>
+
+                    <!-- Rating -->
+                    <div class="form-group mb-3">
+                        <label asp-for="Rating" class="control-label"></label>
+                        <input asp-for="Rating"
+                               class="form-control bg-dark text-white border-secondary"
+                               step="0.1" />
+                        <span asp-validation-for="Rating" class="text-danger"></span>
+                    </div>
+
+                    <!-- Poster URL -->
+                    <div class="form-group mb-3">
+                        <label>Poster URL (Local path like /images/poster.jpg)</label>
+                        <input asp-for="PosterUrl"
+                               class="form-control bg-dark text-white border-secondary"
+                               placeholder="/images/your-image.jpg" />
+                    </div>
+
+                    <!-- Trailer URL -->
+                    <div class="form-group mb-4">
+                        <label>YouTube Trailer Link</label>
+                        <input asp-for="TrailerUrl"
+                               class="form-control bg-dark text-white border-secondary"
+                               placeholder="https://www.youtube.com/watch?v=..." />
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Back to List
+                        </a>
+                        <input type="submit"
+                               value="Create Movie"
+                               class="btn btn-success px-4" />
+                    </div>
+
+                </form>
+
             </div>
-
-            <div class="form-group">
-                <label asp-for="Genre" class="control-label"></label>
-                <input asp-for="Genre" class="form-control" />
-                <span asp-validation-for="Genre" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="ReleaseYear" class="control-label"></label>
-                <input asp-for="ReleaseYear" class="form-control" />
-                <span asp-validation-for="ReleaseYear" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Director" class="control-label"></label>
-                <input asp-for="Director" class="form-control" />
-                <span asp-validation-for="Director" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Rating" class="control-label"></label>
-                <input asp-for="Rating" class="form-control" />
-                <span asp-validation-for="Rating" class="text-danger"></span>
-            </div>
-
-            @* This button sends the form data to be saved in the database *@
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<div>
-    @* This link lets us go back to the list without saving anything *@
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @* This script makes the error messages pop up instantly without reloading the page *@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }

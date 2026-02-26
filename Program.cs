@@ -3,29 +3,36 @@ using Movie_Collection_App.Data;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-// Database Connection
+// 1. Database Connection
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Step 3a: Add Controllers for both Views and Web API
 builder.Services.AddControllersWithViews();
-builder.Services.AddControllers();
 
-// 1. Enable Session and HttpContext Utilities
-builder.Services.AddSession();
+// 2. Explicit Session Setup
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
 WebApplication app = builder.Build();
 
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-// 2. Activate Session (Must be before Authorization)
+// 3. Middlewares (Must be in this order)
 app.UseSession();
 app.UseAuthorization();
-
-// Step 3b: Map the API Controllers so routes like /api/MovieApi work
-app.MapControllers();
 
 app.MapControllerRoute(
     name: "default",
